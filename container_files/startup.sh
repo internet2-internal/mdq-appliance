@@ -17,6 +17,11 @@ fi
 
 #now that the key is present, do initial population of metadata
 /usr/local/bin/genMD.sh
-
-# launch supervisord
-/usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf
+if [ $? -eq 0 ]; then
+  echo "Metadata generation process successful."
+  # launch supervisord
+  /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf
+else
+  echo "Metadata generation process failed."
+  exit 1
+fi
