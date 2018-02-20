@@ -7,14 +7,23 @@ fi
 
 source /usr/local/bin/bash.env
 
-#use xmlsectool to fetch/validate InC MD
-${XMLSECTOOL_PATH} --verifySignature --inUrl ${INC_MD_URL} --certificate /keys/inc-md-cert.pem --outFile ${INC_MD_VERIFIED_PATH}
+echo "Starting metadata generation process at $(date)"
+# fetch/validate InCommon MD
+# curl -R to preserve file timestamp
+curl -R -o /tmp/inc-metadata.xml ${INC_MD_URL}
+
+#grab timestamp from MD file
+export MDTIME=$(stat -c %y /tmp/inc-metadata.xml | cut -d ' ' -f1,2)
+
+${XMLSECTOOL_PATH} --verifySignature --inFile /tmp/inc-metadata.xml --certificate /keys/inc-md-cert.pem --outFile ${INC_MD_VERIFIED_PATH}
 if [ $? -eq 0 ]; then
   echo "InCommon Metadata document retreived and validated."
 else
   echo "InCommon Metadata document FAILED to validate!"
   exit 1
 fi
+
+rm -f /tmp/inc-metadata.xml
 
 # generate per-entity MD
 cd ${MDQ_HOME}
@@ -63,5 +72,9 @@ done
 #copy signing cert to wwwroot area
 cp /keys/mda-signing.crt /mdqwww/
 
-echo "Metadata generation complete."
+#set a consistent timestamp on entity files (sync with aggregate)
+echo "Syncing timestamps on per-entity metadata files to '$MDTIME'..."
+find /mdqwww/entities -exec touch -d "$MDTIME" {} \;
+
+echo "Metadata generation complete at $(date)"
 

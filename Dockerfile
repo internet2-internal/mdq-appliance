@@ -28,28 +28,30 @@ RUN mkdir -p /tmp/mda && pushd /tmp/mda && \
 	# download files
 	wget -q https://shibboleth.net/downloads/PGP_KEYS \
            $MDA_URL \ 
-           $MDA_URL.asc && \
+           $MDA_URL.asc $XMLSECTOOL_URL $XMLSECTOOL_URL.asc && \
         # Perform verifications
         gpg --import PGP_KEYS && \
         gpg aggregator-cli-$MDA_VERSION-bin.zip.asc && \
 	gpg --batch --verify aggregator-cli-$MDA_VERSION-bin.zip.asc aggregator-cli-$MDA_VERSION-bin.zip && \
+	gpg --batch --verify xmlsectool-$XMLSECTOOL_VERSION-bin.zip.asc xmlsectool-$XMLSECTOOL_VERSION-bin.zip && \
         # Unzip
         unzip aggregator-cli-$MDA_VERSION-bin.zip && \
+        unzip xmlsectool-$XMLSECTOOL_VERSION-bin.zip && \
         # move/rename
 	mv /tmp/mda/aggregator-cli-$MDA_VERSION /aggregator-cli-$MDA_VERSION && ln -s /aggregator-cli-$MDA_VERSION /mda && rm -f aggregator-cli-$MDA_VERSION-bin.zip && \
+        mv /tmp/mda/xmlsectool-$XMLSECTOOL_VERSION/ /xmlsectool/ && \
         rm -rf /tmp/mda/* && rmdir /tmp/mda && mkdir -p /mda/inc && mkdir -p /keys && mkdir -p ${WWW_HOME}/entities
 
 ADD $INC_MDQ_URL /mda/inc
-ADD $XMLSECTOOL_URL /tmp/
 ADD $INC_VERIFY_CRT_URL /keys/
 COPY container_files/genMD.sh /usr/local/bin/
 COPY container_files/setupcron.sh /usr/local/bin/
 COPY container_files/startup.sh /usr/local/bin/
 COPY container_files/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
-RUN chmod 755 /usr/local/bin/genMD.sh && chmod 755 /usr/local/bin/startup.sh && cd /tmp && unzip /tmp/xmlsectool-$XMLSECTOOL_VERSION-bin.zip && \
-    mv /tmp/xmlsectool-$XMLSECTOOL_VERSION/ /xmlsectool/ && cd /mda/inc && unzip $INC_MDQ_BRANCH.zip && mv inc-meta-$INC_MDQ_BRANCH inc-meta && \
-    rm -f /tmp/xmlsectool-$XMLSECTOOL_VERSION-bin.zip && rm $INC_MDQ_BRANCH.zip && mkdir -p /metadata && ls -l inc-meta && \
+RUN chmod 755 /usr/local/bin/genMD.sh && chmod 755 /usr/local/bin/startup.sh && \
+    cd /mda/inc && unzip $INC_MDQ_BRANCH.zip && mv inc-meta-$INC_MDQ_BRANCH inc-meta && \
+    rm -f /tmp/xmlsectool-$XMLSECTOOL_VERSION-bin.zip && rm $INC_MDQ_BRANCH.zip && mkdir -p /metadata && \
     chmod 755 /usr/local/bin/setupcron.sh && /usr/local/bin/setupcron.sh && rm -f /etc/httpd/conf.d/*.conf
 
 COPY container_files/mdq-443.conf /etc/httpd/conf.d/virtual_host_443.conf
