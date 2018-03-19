@@ -10,7 +10,7 @@ default: /C=US/ST=State/L=City/O=OrgName/CN=mdqweb.example.org
 It can be run with the following command (on a docker-enabled linux host):
 docker run -d -p 443:443 tier/mdq-appliance
 
-The container will listen on port 443 (https), but will take 3-4 minutes to start on the initial launch.
+The container will listen on port 443 (https), but will take 3-4 minutes to start on the initial launch (you can watch the docker health status to see when its fully operational).
 
 The signing cert is available from /cert.
 
