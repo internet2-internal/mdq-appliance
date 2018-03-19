@@ -1,9 +1,12 @@
 
 This CentOS-based container provides an InCommon Per-Entity Metadata server.
 
-It downloads, validates, and verifies the InCommon aggregate, then creates per-entity metadata files and digitally signs them using a key/cert that is generated dynamically on the first run, unless already present (as a result of a container orchestration system, etc).  The generated self-signed certs (signing + www), if used, are 10-year certificates and you can control the subject of the certificates by setting the following 2 environment variables:
+It downloads, validates, and verifies the InCommon aggregate, then creates per-entity metadata files and digitally signs them using a key/cert that is generated dynamically on the first run, unless already present (as a result of a container orchestration system, etc).  
+The generated self-signed certs (signing + www), if used, are 10-year certificates and you can control the subject of the certificates by setting the following 2 environment variables:
+
 CERTGEN_MDQSIGN_SUBJECT
 default: /C=US/ST=State/L=City/O=OrgName/CN=mdqsigning.example.org
+
 CERTGEN_WWW_SUBJECT
 default: /C=US/ST=State/L=City/O=OrgName/CN=mdqweb.example.org
 
@@ -21,13 +24,11 @@ Per-entity metadata is automatically updated nightly (job time is randomized on 
 To have the container sign metadata using your own key/cert, overlay the following 3 files at run-time:
 /keys/mda-signing.key  
 /keys/mda-signing.crt
-/mda/inc/inc-cert/build.properties
-copy from existing repo and include the key's password in the 'sign.uk.keyPassword' property
+/mda/inc/inc-cert/build.properties (copy from existing repo and include the key's password in the 'sign.uk.keyPassword' property)
 
 To have the container use your own SSL certificate (should be different than the signing cert/key), overlay the following 2 files at run-time:
 /etc/pki/tls/private/mda-signing-ssl.key  (should not be password-protected)  
 /etc/pki/tls/certs/mda-signing-ssl.crt
-
 
 You can test the server with the following curl commands:
 
