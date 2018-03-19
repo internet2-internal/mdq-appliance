@@ -4,7 +4,7 @@ This CentOS-based container provides an InCommon Per-Entity Metadata server.
 It downloads, validates, and verifies the InCommon aggregate, then creates per-entity metadata files and digitally signs them using a key/cert that is generated dynamically on the first run, unless already present (as a result of a container orchestration system, etc).  
 The generated self-signed certs (signing + www), if used, are 10-year certificates and you can control the subject of the certificates by setting the following 2 environment variables:<br />
 CERTGEN_MDQSIGN_SUBJECT<br />
-default: /C=US/ST=State/L=City/O=OrgName/CN=mdqsigning.example.org<br /><br />
+default: /C=US/ST=State/L=City/O=OrgName/CN=mdqsigning.example.org<br />
 CERTGEN_WWW_SUBJECT<br />
 default: /C=US/ST=State/L=City/O=OrgName/CN=mdqweb.example.org<br />
 
