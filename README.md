@@ -27,6 +27,7 @@ To have the container sign metadata using your own key/cert, overlay the followi
 /mda/inc/inc-cert/build.properties (copy from existing repo and include the key's password in the 'sign.uk.keyPassword' property)
 
 To have the container use your own SSL certificate (should be different than the signing cert/key), overlay the following 2 files at run-time:
+
 /etc/pki/tls/private/mda-signing-ssl.key  (should not be password-protected)  
 /etc/pki/tls/certs/mda-signing-ssl.crt
 
