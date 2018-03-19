@@ -3,17 +3,17 @@ This CentOS-based container provides an InCommon Per-Entity Metadata server.
 
 It downloads, validates, and verifies the InCommon aggregate, then creates per-entity metadata files and digitally signs them using a key/cert that is generated dynamically on the first run, unless already present (as a result of a container orchestration system, etc).  
 The generated self-signed certs (signing + www), if used, are 10-year certificates and you can control the subject of the certificates by setting the following 2 environment variables:<br />
-CERTGEN_MDQSIGN_SUBJECT<br />
+<b>CERTGEN_MDQSIGN_SUBJECT</b><br />
 default: /C=US/ST=State/L=City/O=OrgName/CN=mdqsigning.example.org<br />
-CERTGEN_WWW_SUBJECT<br />
+<b>CERTGEN_WWW_SUBJECT</b><br />
 default: /C=US/ST=State/L=City/O=OrgName/CN=mdqweb.example.org<br />
 
 It can be run with the following command (on a docker-enabled linux host):<br />
-docker run -d -p 443:443 tier/mdq-appliance
+<i>docker run -d -p 443:443 tier/mdq-appliance</i>
 
-The container will listen on port 443 (https), but will take 3-4 minutes to start on the initial launch (you can watch the docker health status to see when its fully operational).
+The container will listen on port 443 (https).
 
-The signing cert is available from /cert.
+The signing cert is available from <i>/cert</i>.
 
 The container will take a few minutes to start on the initial launch.  Watch the logs for the message "Metadata generation complete." (or watch the Docker health status)
 
@@ -21,15 +21,15 @@ Per-entity metadata is automatically updated nightly (job time is randomized on 
 
 To have the container sign metadata using your own key/cert, overlay the following 3 files at run-time:
 <ul>
-  <li>/keys/mda-signing.key</li>
-<li>/keys/mda-signing.crt</li>
-<li>/mda/inc/inc-cert/build.properties (copy from existing repo and include the key's password in the 'sign.uk.keyPassword' property)</li>
+  <li><i>/keys/mda-signing.key</i></li>
+<li><i>/keys/mda-signing.crt</i></li>
+<li><i>/mda/inc/inc-cert/build.properties</i> (copy from existing repo and include the key's password in the 'sign.uk.keyPassword' property)</li>
   </ul>
 
 To have the container use your own SSL certificate (should be different than the signing cert/key), overlay the following 2 files at run-time:
 <ul>
-  <li>/etc/pki/tls/private/mda-signing-ssl.key  (should not be password-protected) </li>
-  <li>/etc/pki/tls/certs/mda-signing-ssl.crt</li>
+  <li><i>/etc/pki/tls/private/mda-signing-ssl.key</i>  (should not be password-protected) </li>
+  <li><i>/etc/pki/tls/certs/mda-signing-ssl.crt</i></li>
 </ul>
   
 You can test the server with the following curl commands:
