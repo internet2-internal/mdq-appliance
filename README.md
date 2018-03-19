@@ -1,3 +1,4 @@
+<h3>Internet2 MDQ Appliance</h3>
 
 This CentOS-based container provides an InCommon Per-Entity Metadata server.
 
