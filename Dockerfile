@@ -2,7 +2,7 @@ FROM centos:centos7
 
 ENV MDA_VERSION=0.9.2 \
     XMLSECTOOL_VERSION=2.0.0 \
-    INC_MDQ_BRANCH=mdq-iterations
+    INC_MDQ_BRANCH=master
 
 ENV MDA_URL=https://shibboleth.net/downloads/metadata-aggregator/latest/aggregator-cli-$MDA_VERSION-bin.zip \
     INC_MDQ_URL=https://github.internet2.edu/InCommon/inc-meta/archive/$INC_MDQ_BRANCH.zip \

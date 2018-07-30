@@ -27,7 +27,7 @@ rm -f /tmp/inc-metadata.xml
 
 # generate per-entity MD
 cd ${MDQ_HOME}
-/usr/bin/ant inc.generate.mdq
+/usr/bin/ant inc.mdq.generate.localkey 
 if [ $? -eq 0 ]; then
   echo "Per-Entity Metadata generation successful."
 else
